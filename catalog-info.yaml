@@ -1,0 +1,20 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bravo-widgets-web
+  description: bravo's widgets web service
+  tags:
+    - go
+  annotations:
+    github.com/project-slug: asanexample/bravo-widgets
+    # The per-Product ArgoCD Application for the dev stage (the per-Product ApplicationSet names it
+    # <team>-<product>-<stage>).
+    argocd/app-name: bravo-widgets-dev
+    backstage.io/kubernetes-label-selector: app.kubernetes.io/name=app-bravo-widgets
+    backstage.io/kubernetes-namespace: bravo-widgets-dev
+spec:
+  type: service
+  # Component (the Service code) of the Product System (ADR-067: Product=System, Service=Component).
+  lifecycle: experimental
+  owner: bravo
+  system: bravo-widgets
